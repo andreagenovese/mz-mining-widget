@@ -2,6 +2,10 @@
 
 Un'estensione per Chrome e Firefox che aggiunge a [macchinazero.com](https://macchinazero.com/) una piccola pillola flottante, in basso a destra, che mostra in tempo reale lo stato del mining di **streetcred**: quanto manca alla prossima ricompensa, quando il browser sta risolvendo il proof-of-work, quanto hai guadagnato.
 
+<p align="center">
+  <img src="docs/widget.png" alt="Il widget durante la lettura: anello blu a metà e la scritta Lettura 6:07 / 10:00, con saldo 8 e minati oggi +0" width="425">
+</p>
+
 > **Progetto non ufficiale.** Non è affiliato né approvato da Macchina Zero o dai suoi gestori.
 
 ## Cosa mostra
