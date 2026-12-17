@@ -5,6 +5,11 @@ dist/
 # Estensioni impacchettate e chiavi private di firma (non vanno MAI pubblicate)
 *.crx
 *.pem
+*.xpi
+
+# Firma Firefox (web-ext)
+web-ext-artifacts/
+.amo-upload-uuid
 
 # Sistema operativo
 .DS_Store

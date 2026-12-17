@@ -1,6 +1,6 @@
 # Mining widget per Macchina Zero (non ufficiale)
 
-Un'estensione per Chrome che aggiunge a [macchinazero.com](https://macchinazero.com/) una piccola pillola flottante, in basso a destra, che mostra in tempo reale lo stato del mining di **streetcred**: quanto manca alla prossima ricompensa, quando il browser sta risolvendo il proof-of-work, quanto hai guadagnato.
+Un'estensione per Chrome e Firefox che aggiunge a [macchinazero.com](https://macchinazero.com/) una piccola pillola flottante, in basso a destra, che mostra in tempo reale lo stato del mining di **streetcred**: quanto manca alla prossima ricompensa, quando il browser sta risolvendo il proof-of-work, quanto hai guadagnato.
 
 > **Progetto non ufficiale.** Non è affiliato né approvato da Macchina Zero o dai suoi gestori.
 
@@ -20,23 +20,54 @@ Sotto lo stato ci sono il saldo attuale e gli streetcred minati oggi. Un **clic*
 
 ## Installazione
 
-1. Vai su [**Releases**](https://github.com/andreagenovese/mz-mining-widget/releases/latest) e scarica il file `mz-mining-widget-X.Y.Z.zip`.
-2. Estrai lo ZIP in una cartella che non sposterai più: Chrome carica l'estensione da lì.
-3. In Chrome apri `chrome://extensions`.
-4. In alto a destra attiva **Modalità sviluppatore**.
+I file si scaricano dalla pagina [**Releases**](https://github.com/andreagenovese/mz-mining-widget/releases/latest).
+
+### Chrome, Edge, Brave, Arc, Vivaldi, Opera
+
+1. Scarica `mz-mining-widget-chrome-X.Y.Z.zip`.
+2. Estrai lo ZIP in una cartella che non sposterai più: il browser carica l'estensione da lì.
+3. Apri `chrome://extensions` (su Edge `edge://extensions`).
+4. Attiva **Modalità sviluppatore**.
 5. Clicca **Carica estensione non pacchettizzata** e scegli la cartella estratta.
 6. Ricarica macchinazero.com.
 
-Funziona su Chrome 111 o successivo e sugli altri browser basati su Chromium: Edge, Brave, Arc, Vivaldi.
+Richiede Chrome 111 o successivo, o un browser basato sulla stessa versione di Chromium.
+
+### Firefox
+
+1. Scarica `mz-mining-widget-firefox-X.Y.Z.xpi`.
+2. Aprilo con Firefox, oppure trascinalo nella finestra, e conferma **Aggiungi**.
+3. Ricarica macchinazero.com.
+
+Il file `.xpi` è firmato da Mozilla e resta installato anche dopo il riavvio. Richiede Firefox 140 o successivo, anche su Android dalla 142.
+
+Per provare una versione non firmata, per esempio compilata da te: apri `about:debugging#/runtime/this-firefox`, clicca **Carica componente aggiuntivo temporaneo…** e scegli il file `manifest.json` della cartella `dist/firefox`. Così però l'estensione si rimuove alla chiusura di Firefox.
 
 ### Aggiornamenti
 
-Le estensioni installate così non si aggiornano da sole. Per sapere quando esce una nuova versione, su GitHub usa **Watch → Custom → Releases**. Per aggiornare:
+Le estensioni installate così non si aggiornano da sole. Per sapere quando esce una nuova versione, su GitHub usa **Watch → Custom → Releases**.
 
-1. scarica il nuovo ZIP ed estrailo **nella stessa cartella**, sovrascrivendo i file;
-2. in `chrome://extensions` premi l'icona di ricarica dell'estensione.
+- **Chrome e derivati:** estrai il nuovo ZIP **nella stessa cartella**, sovrascrivendo i file, poi premi l'icona di ricarica in `chrome://extensions`.
+- **Firefox:** apri il nuovo `.xpi`. Sostituisce la versione installata.
 
-Chi preferisce git può fare `git clone` del repository, caricare quella cartella e aggiornare con `git pull`.
+Chi preferisce git può fare `git clone` del repository e caricare la cartella principale in Chrome, aggiornando poi con `git pull`.
+
+## Compilare i pacchetti
+
+```sh
+./build.sh
+```
+
+Il comando crea in `dist/` le cartelle `chrome/` e `firefox/` e i due ZIP. Il codice è lo stesso per i due browser e cambia solo il manifest: per Firefox lo script aggiunge l'ID e le impostazioni Gecko.
+
+Per firmare il pacchetto Firefox serve un account su addons.mozilla.org e una [chiave API](https://addons.mozilla.org/developers/addon/api/key/). Il canale `unlisted` non pubblica l'estensione nel catalogo di Mozilla:
+
+```sh
+npx web-ext sign --channel=unlisted --source-dir dist/firefox \
+  --api-key "$AMO_JWT_ISSUER" --api-secret "$AMO_JWT_SECRET"
+```
+
+Il file `.xpi` firmato viene salvato in `web-ext-artifacts/`.
 
 ## Come funziona
 
