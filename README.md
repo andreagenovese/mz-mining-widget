@@ -20,13 +20,23 @@ Sotto lo stato ci sono il saldo attuale e gli streetcred minati oggi. Un **clic*
 
 ## Installazione
 
-1. Scarica questo repository: **Code → Download ZIP**, poi estrai l'archivio. In alternativa usa `git clone`.
-2. In Chrome apri `chrome://extensions`.
-3. In alto a destra attiva **Modalità sviluppatore**.
-4. Clicca **Carica estensione non pacchettizzata** e scegli la cartella estratta.
-5. Ricarica macchinazero.com.
+1. Vai su [**Releases**](https://github.com/andreagenovese/mz-mining-widget/releases/latest) e scarica il file `mz-mining-widget-X.Y.Z.zip`.
+2. Estrai lo ZIP in una cartella che non sposterai più: Chrome carica l'estensione da lì.
+3. In Chrome apri `chrome://extensions`.
+4. In alto a destra attiva **Modalità sviluppatore**.
+5. Clicca **Carica estensione non pacchettizzata** e scegli la cartella estratta.
+6. Ricarica macchinazero.com.
 
 Funziona su Chrome 111 o successivo e sugli altri browser basati su Chromium: Edge, Brave, Arc, Vivaldi.
+
+### Aggiornamenti
+
+Le estensioni installate così non si aggiornano da sole. Per sapere quando esce una nuova versione, su GitHub usa **Watch → Custom → Releases**. Per aggiornare:
+
+1. scarica il nuovo ZIP ed estrailo **nella stessa cartella**, sovrascrivendo i file;
+2. in `chrome://extensions` premi l'icona di ricarica dell'estensione.
+
+Chi preferisce git può fare `git clone` del repository, caricare quella cartella e aggiornare con `git pull`.
 
 ## Come funziona
 
