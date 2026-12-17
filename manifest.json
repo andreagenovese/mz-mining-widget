@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Mining widget per Macchina Zero (non ufficiale)",
+  "short_name": "MZ Mining widget",
+  "version": "1.0.0",
+  "description": "Widget flottante che mostra lo stato del mining di streetcred su macchinazero.com. Non ufficiale, non raccoglie dati.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://macchinazero.com/*"],
+      "js": ["widget.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://macchinazero.com/*"],
+      "css": ["widget.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "minimum_chrome_version": "111"
+}

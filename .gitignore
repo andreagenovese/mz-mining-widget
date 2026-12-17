@@ -1,0 +1,27 @@
+# Build: lo ZIP per lo store si rigenera con ./build.sh
+dist/
+*.zip
+
+# Estensioni impacchettate e chiavi private di firma (non vanno MAI pubblicate)
+*.crx
+*.pem
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor e IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# Materiale per lo store: resta solo in locale
+STORE.md
+store-assets/
+
+# Varie
+node_modules/
+.env*
+*.log
